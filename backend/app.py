@@ -12,7 +12,7 @@ app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY')
 
 # MongoDB configuration
-app.config["MONGO_URI"] = os.environ.get('MONGO_URI', 'mongodb://mongo:27017/bank_app')
+app.config["MONGO_URI"] = os.environ["MONGO_URI"]
 mongo = PyMongo(app)
 
 @app.route('/')

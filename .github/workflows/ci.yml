@@ -26,7 +26,10 @@ jobs:
       - name: Start Docker containers
         run: docker compose up -d
 
-      - name: Run backend tests
+      - name: Install backend test dependencies
+        run: docker compose exec -T --user root backend python -m pip install -r requirements-dev.txt
+
+      - name: Run backend test
         run: docker compose exec -T backend python -m pytest -v
 
       - name: Stop Docker containers

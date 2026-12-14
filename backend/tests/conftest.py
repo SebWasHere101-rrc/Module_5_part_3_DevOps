@@ -12,6 +12,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]  # .../backend
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+# Configure the test database before importing the application
+os.environ.setdefault("MONGO_URI", "mongodb://localhost:27017/test_db")
+
 # Import the application module (expects backend/app.py with `app` and `mongo`)
 import app as app_module
 

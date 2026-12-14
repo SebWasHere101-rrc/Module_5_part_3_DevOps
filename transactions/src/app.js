@@ -31,6 +31,15 @@ async function connectToMongo() {
 
 connectToMongo();
 
+app.get('/health', async (req, res) => {
+  try {
+    await client.db().command({ ping: 1 });
+    res.status(200).json({ status: 'healthy' });
+  } catch (err) {
+    res.status(503).json({ status: 'unhealthy' });
+  }
+});
+
 app.get('/api/transactions/:userId', async (req, res) => {
   console.log(`Handling request for user: ${req.params.userId}`);
   

@@ -17,6 +17,10 @@ RUN pip install -r requirements.txt
 # Copy project
 COPY . /app/
 
+# Run the application as a non-root user
+RUN useradd --create-home --uid 10001 appuser
+USER appuser
+
 # Expose port
 EXPOSE 5000
 
